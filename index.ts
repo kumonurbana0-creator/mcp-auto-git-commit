@@ -24,9 +24,13 @@ dotenv.config();
 
 const execAsync = promisify(exec);
 
-// Initialize OpenAI client
+// Initialize OpenAI client for Azure
 const openai = new OpenAI({
   apiKey: apiKey,
+  baseURL: 'https://ai-shubhamgv3755ai225342368362.cognitiveservices.azure.com/openai/deployments/model-router',
+  defaultHeaders: {
+    'api-version': '2025-01-01-preview',
+  },
 });
 
 // Create server instance
@@ -84,7 +88,7 @@ async function getGitChanges(input: string) {
 async function generateCommitMessage(summary: string): Promise<string> {
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "model-router",
       messages: [
         {
           role: "system",

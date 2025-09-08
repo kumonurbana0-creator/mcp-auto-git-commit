@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "git-auto-commit": {
+      "command": "node",
+      "args": ["./build/index.js"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser=",
+        "--headless=",
+        "--viewport-size="
+      ]
+    }
+  }
+}
